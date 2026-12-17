@@ -1,0 +1,7 @@
+.idea/
+__pycache__/
+*.pyc
+log.log
+py01.py
+练习.py
+记忆练习.py

@@ -1,3 +1,4 @@
+# 石头剪刀布
 import random
 import time
 game = ["石头","剪刀","布"]

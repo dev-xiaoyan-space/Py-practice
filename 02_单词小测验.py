@@ -1,3 +1,4 @@
+# 单词小测验
 import time
 word_list = [
     ("apple","苹果"),

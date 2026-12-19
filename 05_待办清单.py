@@ -84,7 +84,7 @@ def edit_todo():
                                     "\n ---- >>>  ").strip()
 
                 if new_content == '0':
-                    print(f"取消修改待办{index}...正在返回主菜单")
+                    print(f"取消修改待办{index +1}...正在返回主菜单")
                     return
                 elif not new_content:
                     print("修改内容不能为空哦")

@@ -13,14 +13,16 @@ def choice():
     elif choice_todo == '2':
         saw_todo()
     elif choice_todo == '3':
-        edit_todo()
+        search_todo()
     elif choice_todo == '4':
-        delete_todo()
+        edit_todo()
     elif choice_todo == '5':
+        delete_todo()
+    elif choice_todo == '6':
         exit_todo()
         return 'quit'
     else:
-        print("没有该选项，请输入 1（添加待办）/ 2（查看待办）/ 3（修改代办）/ 4（删除待办）/ 5（退出程序）")
+        print("没有该选项，请输入 1（添加待办）/ 2（查看待办）/ 3(搜索待办) / 4（修改代办）/ 5（删除待办）/ 6（退出程序）")
 
 
 def add_todo():
@@ -142,11 +144,43 @@ def show_menu():
     print("====== 待办清单 ======")
     print("| 1. 添加待办        |")
     print("| 2. 查看待办        |")
-    print("| 3. 修改待办        |")
-    print("| 4. 删除待办        |")
-    print("| 5. 退出程序        |")
+    print("| 3. 搜索待办        |")
+    print("| 4. 修改待办        |")
+    print("| 5. 删除待办        |")
+    print("| 6. 退出程序        |")
     print("====================")
 
+
+def search_todo():
+    if not todo:
+        print("还没有清单哦，正在返回主菜单")
+        return
+    search = input("\n（输入< 0 >返回主菜单）"
+                   "\n请输入您需要搜索的内容：").strip().lower()
+    while True:
+        if search == '0':
+            print("正在返回主菜单")
+            return
+        elif not search:
+            print("搜索不能为空哦")
+            search = input("\n（输入< 0 >返回主菜单）"
+                           "\n请输入您需要搜索的内容：").strip().lower()
+            continue
+
+        search_results = []
+        for i in todo:
+            if search in i:
+                search_results.append(i)
+        if search_results:
+            print("以下为搜索结果")
+            for number,i in enumerate(search_results,start=1):
+                print(f"{number}.{i}")
+            search = input("\n（输入< 0 >返回主菜单）"
+                           "\n请输入您需要搜索的内容：").strip().lower()
+        else:
+            print("未查询到结果，请重新输入")
+            search = input("\n（输入< 0 >返回主菜单）"
+                           "\n请输入您需要搜索的内容：").strip().lower()
 
 while True:
     result = choice()

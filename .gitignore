@@ -5,9 +5,10 @@ log.log
 py01.py
 练习.py
 记忆练习.py
-contacts.json
+.json
 build/
 dist/
 *.spec
+08_本地记账本.py
 *备份*
 *~
